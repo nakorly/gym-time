@@ -13,10 +13,18 @@ address and key are filled into `www/js/config.js`.
 1. Create a project at supabase.com.
 2. **SQL Editor** → paste all of `schema.sql` → **Run**. Running it again
    after an update is safe.
-3. **Authentication → Email Templates.** The app signs people in with a
+3. **Connect an email account first** (Authentication → SMTP Settings).
+   Without one, Supabase only sends email to the project's own team members,
+   and on the free plan it does not let you change the email text, which
+   step 4 needs. A Gmail account made for the app works: host
+   `smtp.gmail.com`, port `465`, username the full Gmail address, password an
+   *app password* (Google Account → Security → 2-Step Verification must be
+   on). A service such as Resend or Brevo is better for a public launch.
+4. **Authentication → Email Templates.** The app signs people in with a
    6-digit code, but Supabase's default emails contain a link instead. Change
    **two** templates, "Confirm signup" (a person's first email) and
-   "Magic Link" (every later one), to this:
+   "Magic Link" (every later one), to the text below. Also check that the
+   email code length (Authentication → Providers → Email) is 6.
 
    Subject:
 
@@ -33,16 +41,15 @@ address and key are filled into `www/js/config.js`.
    <p>It works once and expires in an hour. If you did not ask for it, you can ignore this email.</p>
    ```
 
-4. **Project Settings → API**: copy the **Project URL** and the
+5. **Project Settings → API**: copy the **Project URL** and the
    **publishable key** (older projects call it `anon`) into
    `www/js/config.js`. Both are meant to be public. Never use the
    `service_role` / secret key in the app.
 
 Before letting real users in:
 
-- **Email sending.** Supabase's built-in email is for testing only: it sends
-  just a few emails an hour. Connect an email service (Resend, Postmark,
-  Amazon SES...) under **Authentication → SMTP Settings**.
+- **Email sending.** Gmail is fine for a few friends. For more people, move to
+  an email service (Resend, Postmark, Amazon SES...) with your own domain.
 - **Free projects pause** after about a week without activity.
 - **File storage.** Proof videos live in Supabase Storage. The free plan
   holds 1 GB in total, about 40 to 100 short clips; the app caps each video
