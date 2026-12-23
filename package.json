@@ -1,0 +1,26 @@
+{
+  "name": "gym-time",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "A dead-simple gym app: plan at home, tap at the gym.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:e2e": "node tests/e2e.mjs && node tests/native.e2e.mjs",
+    "test:a11y": "node tests/a11y.mjs",
+    "test:backend": "node --test tests/backend.test.mjs && node tests/cloud.e2e.mjs",
+    "backend": "cd backend && npx --yes supabase start -x studio,imgproxy,logflare,vector,realtime,edge-runtime,supavisor,postgres-meta",
+    "android": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2",
+    "@capacitor/local-notifications": "^8.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "axe-core": "^4.14.1"
+  }
+}

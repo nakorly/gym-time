@@ -1,0 +1,56 @@
+# Builds the Gym Time Android app so there is always a fresh install file.
+#
+# Runs when the app changes on the default branch, or by hand: Actions ->
+# "Gym Time Android build" -> Run workflow. When it finishes, open the run and
+# download "gym-time-apk" at the bottom; unzip it and open the .apk on a phone.
+#
+# These are test builds signed with the shared key in the repository, so each
+# one installs over the last without losing data.
+
+name: Gym Time Android build
+
+on:
+  push:
+    paths:
+      - 'www/**'
+      - 'android/**'
+      - 'package.json'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gym-time-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+
+      - name: Check the app's logic
+        run: npm test
+
+      - name: Build the app
+        run: npm run android
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gym-time-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

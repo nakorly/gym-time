@@ -1,0 +1,14 @@
+{
+  "appId": "com.nakorly.gymtime",
+  "appName": "Gym Time",
+  "webDir": "www",
+  "backgroundColor": "#0d0f13",
+  "android": {
+    "backgroundColor": "#0d0f13"
+  },
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
