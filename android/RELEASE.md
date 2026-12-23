@@ -109,8 +109,9 @@ The exact screens and numbers change often. Where a number appears below,
 ### App content answers that match this app
 
 - **Privacy policy:** the public link to `www/privacy.html` once it is hosted.
-  Put your contact email into that page first (search for
-  `CONTACT_EMAIL_HERE`).
+  Its contact is
+  the project's GitHub issues page; Play also asks for a contact email, which
+  is entered in the Play Console and shown on the store page.
 - **Ads:** No.
 - **App access:** all features work without signing in. (Once accounts exist:
   still true; sign-in is optional.)

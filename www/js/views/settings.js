@@ -4,7 +4,7 @@ import { h, icon, toggle, topbar, toast, chooseSheet } from '../dom.js';
 import { back, goHome, refresh, replace } from '../nav.js';
 import { state, save, applyTheme, exportData, importData, resetAll, switchUnit } from '../store.js';
 import { openLockSetup, openRealLockGuide } from './lockui.js';
-import { installer } from '../install.js';
+import { androidAppCard, installer } from '../install.js';
 import { isNative, native, nativePlatform } from '../native.js';
 import { cloud, cloudEnabled } from '../cloud.js';
 import { accountSection } from './account.js';
@@ -85,6 +85,7 @@ export function settingsView() {
   };
 
   const install = installer();
+  const fullApp = androidAppCard();
 
   return h('div', { class: 'screen' },
     topbar('Settings', back),
@@ -144,9 +145,9 @@ export function settingsView() {
         h('button', { class: 'row', type: 'button', onclick: () => native.openNowPlayingSettings() }, h('span', { class: 'row-main' }, h('strong', {}, 'Show the song title'), h('small', { id: 'now-playing-state' }, 'Optional. Android calls this “notification access”; Gym Time only uses it to see what is playing.')), icon('chevron', 18))),
       h('p', { class: 'hint' }, 'Is Gym Time greyed out on that screen? Android does that to apps installed from a file. Open the phone’s Settings → Apps → Gym Time → the ⋮ menu → Allow restricted settings, then try again.')),
 
-    install && h('section', {},
+    (install || fullApp) && h('section', {},
       h('div', { class: 'section-head' }, h('h2', {}, 'Install')),
-      install),
+      fullApp, install),
 
     h('section', {},
       h('div', { class: 'section-head' }, h('h2', {}, 'Your data')),

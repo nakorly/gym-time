@@ -4,7 +4,7 @@
 // Strategy: serve from the cache straight away, fetch a fresh copy in the
 // background for next time. Bump VERSION when shipping to clear old files.
 
-const VERSION = 'gym-time-v12';
+const VERSION = 'gym-time-v13';
 
 const FILES = [
   './',

@@ -162,7 +162,13 @@ npm run test:backend   # accounts, feed, leaderboards against a local backend (n
 
 The web app has no build step: `www/` is plain HTML, CSS and JavaScript.
 
-## Build the Android app
+## Get the Android app
+
+On an Android phone, open
+<https://github.com/nakorly/gym-time/releases/download/android-latest/gym-time.apk>
+and install the file. That address always has the newest build.
+
+## Build the Android app yourself
 
 Needs JDK 21 and the Android SDK (platform 36). Then:
 

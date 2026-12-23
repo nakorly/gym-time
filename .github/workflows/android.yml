@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # to attach the install file to the release
 
 concurrency:
   group: gym-time-android-${{ github.ref }}
@@ -54,3 +54,14 @@ jobs:
           name: gym-time-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      # One fixed address that always has the newest build:
+      # https://github.com/nakorly/gym-time/releases/download/android-latest/gym-time.apk
+      - name: Put the install file at its public download address
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk gym-time.apk
+          gh release view android-latest > /dev/null 2>&1 || gh release create android-latest --title "Gym Time for Android (test build)" --notes "Always the newest build. Open gym-time.apk on an Android phone to install it. Updates install over the old version and keep your workouts."
+          gh release upload android-latest gym-time.apk --clobber

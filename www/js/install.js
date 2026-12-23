@@ -56,3 +56,15 @@ export function installer() {
       : 'Open your browser menu and choose "Install app" or "Add to Home screen".';
   return h('div', { class: 'card setting' }, h('span', {}, `Use it like a normal app: ${steps}`));
 }
+
+const ANDROID_APP = 'https://github.com/nakorly/gym-time/releases/download/android-latest/gym-time.apk';
+
+// On an Android phone's browser: the full app, which can pin the phone and
+// control music. Null everywhere else.
+export function androidAppCard() {
+  if (isNative() || platform() !== 'android') return null;
+  return h('div', { class: 'card stack' },
+    h('p', {}, 'The full Android app can also lock your phone to your workout and control your music.'),
+    h('a', { class: 'btn btn-primary', href: ANDROID_APP }, 'Download the Android app'),
+    h('p', { class: 'hint' }, 'Open the file when it has downloaded. Android asks once to allow installing from your browser. Workouts saved here do not move over by themselves: use Save a backup, then Restore in the app.'));
+}
